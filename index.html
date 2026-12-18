@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizkaia Frío Cárnico — Planta frigorífica en Zalla</title>
+  <style>
+    :root {
+      --color-principal: #0F2942; /* Azul industrial profundo */
+      --color-apoyo: #F2F6FA;     /* Gris hielo claro */
+      --color-acento: #005F99;    /* Azul frío para botones y detalles */
+      --color-blanco: #FFFFFF;
+      --color-borde: #D6E2EE;
+      --color-texto-suave: #3E5469;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: var(--color-apoyo);
+      color: var(--color-principal);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Barra superior con logo */
+    .topbar {
+      background-color: var(--color-blanco);
+      border-bottom: 1px solid var(--color-borde);
+      padding: 10px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .marca {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--color-principal);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .ubicacion-tag {
+      font-size: 0.85rem;
+      color: var(--color-acento);
+      background-color: var(--color-apoyo);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--color-borde);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* 1. Cabecera (Hero) */
+    .hero {
+      background: linear-gradient(135deg, #0F2942 0%, #163B5C 100%);
+      color: var(--color-blanco);
+      padding: 52px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #E2ECF5;
+      margin-bottom: 26px;
+    }
+
+    .hero-imagen-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero-imagen {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--color-acento);
+      color: var(--color-blanco);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      background-color: #004B7A;
+      outline: none;
+    }
+
+    .hero .btn {
+      background-color: var(--color-blanco);
+      color: var(--color-principal);
+    }
+
+    .hero .btn:hover,
+    .hero .btn:focus-visible {
+      background-color: var(--color-apoyo);
+    }
+
+    /* Secciones generales */
+    section {
+      padding: 52px 0;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: var(--color-principal);
+    }
+
+    .subtitulo {
+      color: var(--color-texto-suave);
+      margin-bottom: 28px;
+      max-width: 680px;
+    }
+
+    /* 2. Problema */
+    .seccion-problema {
+      background-color: var(--color-blanco);
+      border-bottom: 1px solid var(--color-borde);
+    }
+
+    .lista-problema {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tarjeta-problema {
+      background-color: var(--color-apoyo);
+      border: 1px solid var(--color-borde);
+      border-left: 4px solid var(--color-acento);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .tarjeta-problema h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--color-principal);
+    }
+
+    .tarjeta-problema p {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+    }
+
+    /* 3. Solución (3 servicios) */
+    .grid-servicios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tarjeta-servicio {
+      background-color: var(--color-blanco);
+      border: 1px solid var(--color-borde);
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .icono-circulo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background-color: var(--color-apoyo);
+      color: var(--color-acento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid var(--color-borde);
+    }
+
+    .tarjeta-servicio h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--color-principal);
+    }
+
+    .tarjeta-servicio p {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+    }
+
+    /* 4. Prueba / Garantías */
+    .seccion-prueba {
+      background-color: var(--color-blanco);
+      border-top: 1px solid var(--color-borde);
+      border-bottom: 1px solid var(--color-borde);
+    }
+
+    .caja-garantias {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .garantia {
+      background-color: var(--color-apoyo);
+      border: 1px solid var(--color-borde);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .garantia strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--color-principal);
+    }
+
+    .garantia p {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+    }
+
+    /* 5. Contacto + Mapa */
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .caja-contacto,
+    .caja-mapa {
+      background-color: var(--color-blanco);
+      border: 1px solid var(--color-borde);
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .caja-mapa h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--color-principal);
+    }
+
+    .caja-mapa p {
+      font-size: 0.95rem;
+      color: var(--color-texto-suave);
+      margin-bottom: 14px;
+    }
+
+    .mapa-img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--color-borde);
+    }
+
+    .campo {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #B8C9DA;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--color-principal);
+      background-color: var(--color-blanco);
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: 2px solid var(--color-acento);
+      border-color: var(--color-acento);
+    }
+
+    .privacidad {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.88rem;
+      color: var(--color-texto-suave);
+    }
+
+    .privacidad input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .mensaje-estado {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background-color: var(--color-apoyo);
+      border: 1px solid var(--color-acento);
+      color: var(--color-principal);
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    /* Pie */
+    footer {
+      background-color: var(--color-principal);
+      color: #D6E2EE;
+      padding: 24px 0;
+      font-size: 0.9rem;
+    }
+
+    footer .contenedor {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Adaptación móvil (una sola columna) */
+    @media (max-width: 768px) {
+      .hero {
+        padding: 36px 0;
+      }
+
+      .hero h1 {
+        font-size: 1.65rem;
+      }
+
+      section {
+        padding: 36px 0;
+      }
+
+      .hero-grid,
+      .lista-problema,
+      .grid-servicios,
+      .caja-garantias,
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .caja-contacto,
+      .caja-mapa {
+        padding: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="contenedor topbar-inner">
+      <div class="marca">
+        <img src="img/logo-bizkaia-frio.jpg" alt="Logotipo de Bizkaia Frío Cárnico" class="logo-img">
+        <span>Bizkaia Frío Cárnico</span>
+      </div>
+      <span class="ubicacion-tag">Zalla · Bizkaia</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Cabecera -->
+    <section class="hero">
+      <div class="contenedor hero-grid">
+        <div>
+          <h1>Conservación, almacenamiento y preparación de productos cárnicos en Zalla</h1>
+          <p>Garantizamos la cadena de frío y la seguridad alimentaria con controles estrictos de temperatura y trazabilidad para distribución, comercio mayorista, carnicerías y hostelería.</p>
+          <a href="#contacto" class="btn">Solicitar información</a>
+        </div>
+        <div class="hero-imagen-wrap">
+          <img src="img/planta-frigorifica.jpg" alt="Interior de cámara frigorífica de Bizkaia Frío Cárnico con estanterías de acero inoxidable y envases cárnicos etiquetados" class="hero-imagen">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Problema -->
+    <section class="seccion-problema" id="problema">
+      <div class="contenedor">
+        <h2>Lo que está en juego en cada pedido cárnico</h2>
+        <p class="subtitulo">Sabemos lo que preocupa a tu negocio cuando trabajas con producto fresco o congelado.</p>
+        <div class="lista-problema">
+          <article class="tarjeta-problema">
+            <h3>Riesgo de rotura del frío</h3>
+            <p>Pequeñas desviaciones de temperatura en almacenamiento o preparación comprometen la calidad y generan mermas.</p>
+          </article>
+          <article class="tarjeta-problema">
+            <h3>Exigencia sanitaria y trazabilidad</h3>
+            <p>Mantener los registros al día y cumplir la normativa sanitaria requiere control constante y sin errores.</p>
+          </article>
+          <article class="tarjeta-problema">
+            <h3>Volúmenes y plazos ajustados</h3>
+            <p>Necesitas un proveedor cercano capaz de responder con puntualidad cuando cambian tus volúmenes de compra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Solución (máximo 3 servicios) -->
+    <section id="solucion">
+      <div class="contenedor">
+        <h2>Nuestra solución: tres pilares operativos</h2>
+        <p class="subtitulo">Trabajamos desde nuestra planta frigorífica en Zalla para que recibas el producto en condiciones óptimas.</p>
+        <div class="grid-servicios">
+          <article class="tarjeta-servicio">
+            <div class="icono-circulo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+              </svg>
+            </div>
+            <h3>Conservación en frío</h3>
+            <p>Control continuo de temperatura en nuestras cámaras para preservar las propiedades y frescura de cada lote cárnico.</p>
+          </article>
+          <article class="tarjeta-servicio">
+            <div class="icono-circulo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18"></path>
+              </svg>
+            </div>
+            <h3>Almacenamiento y trazabilidad</h3>
+            <p>Seguimiento riguroso de entradas, lotes y salidas bajo cumplimiento estricto de la normativa sanitaria vigente.</p>
+          </article>
+          <article class="tarjeta-servicio">
+            <div class="icono-circulo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+            </div>
+            <h3>Preparación a medida</h3>
+            <p>Nos adaptamos a los volúmenes y plazos de entrega de empresas de distribución, mayoristas, carnicerías y hostelería.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Prueba / Garantías -->
+    <section class="seccion-prueba" id="garantias">
+      <div class="contenedor">
+        <h2>Por qué confiar en Bizkaia Frío Cárnico</h2>
+        <p class="subtitulo">Compromiso verificable en cada etapa del proceso, sin promesas vacías.</p>
+        <div class="caja-garantias">
+          <div class="garantia">
+            <strong>Cadena de frío y seguridad alimentaria</strong>
+            <p>Cada etapa de conservación, almacenamiento y preparación está sometida a controles estrictos de temperatura y trazabilidad.</p>
+          </div>
+          <div class="garantia">
+            <strong>Trato cercano desde Zalla</strong>
+            <p>Atención directa a distribución, comercio mayorista, carnicerías y hostelería, ajustándonos a las necesidades reales de cada cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contacto y Ubicación -->
+    <section id="contacto">
+      <div class="contenedor">
+        <h2>Contacta con nosotros</h2>
+        <p class="subtitulo">Cuéntanos qué volumen o servicio necesitas y te responderemos sin compromiso.</p>
+        <div class="contacto-grid">
+          <div class="caja-contacto">
+            <form id="formulario-contacto">
+              <div class="campo">
+                <label for="nombre">Nombre o empresa</label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carnicería / Restaurante...">
+              </div>
+              <div class="campo">
+                <label for="contacto-dato">Teléfono o correo electrónico</label>
+                <input type="text" id="contacto-dato" name="contacto-dato" required placeholder="Cómo prefieres que te contactemos">
+              </div>
+              <div class="campo">
+                <label for="mensaje">¿Qué necesitas?</label>
+                <textarea id="mensaje" name="mensaje" rows="3" required placeholder="Conservación, almacenamiento o preparación de pedidos..."></textarea>
+              </div>
+              <div class="privacidad">
+                <input type="checkbox" id="acepto" required>
+                <label for="acepto" style="font-weight: 400; margin: 0;">Acepto que Bizkaia Frío Cárnico utilice estos datos únicamente para responder a esta consulta, sin cederlos a terceros.</label>
+              </div>
+              <button type="submit" class="btn">Enviar consulta</button>
+              <div id="estado-envio" class="mensaje-estado" role="status"></div>
+            </form>
+          </div>
+
+          <div class="caja-mapa">
+            <h3>Dónde estamos</h3>
+            <p>Planta frigorífica en <strong>Zalla (Bizkaia)</strong>, con acceso directo junto a la N-634 para facilitar recogidas y distribución.</p>
+            <img src="img/mapa-zalla.png" alt="Mapa de ubicación de Bizkaia Frío Cárnico - Planta Frigorífica en Zalla, Bizkaia" class="mapa-img" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <span>Bizkaia Frío Cárnico · Zalla (Bizkaia)</span>
+      <span>Planta frigorífica de productos cárnicos</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("formulario-contacto").addEventListener("submit", function (event) {
+      event.preventDefault();
+      var nombre = document.getElementById("nombre").value.trim();
+      var estado = document.getElementById("estado-envio");
+      estado.textContent = "Consulta preparada para " + nombre + ". (Nota: esta es una página de prueba local; para enviar correos reales en producción se conectará a un servidor o servicio de formularios).";
+      estado.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
